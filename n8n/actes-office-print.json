@@ -1,0 +1,125 @@
+{
+  "name": "ACTES — طباعة المكتب (Epson Connect)",
+  "nodes": [
+    {
+      "id": "office-print-webhook",
+      "name": "استقبال ملف الطباعة",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "actes-office-print",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {
+          "binaryData": true,
+          "binaryPropertyName": "data"
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "h20ezMRdl1dibtGL",
+          "name": "ACTES Customer Path"
+        }
+      }
+    },
+    {
+      "id": "validate-pdf",
+      "name": "التحقق من PDF",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const items = $input.all();\nif (items.length !== 1) throw new Error(\"Only one PDF per print request\");\nconst item = items[0];\nconst binaryKeys = Object.keys(item.binary || {});\nif (binaryKeys.length === 0) throw new Error(\"No file uploaded\");\nconst prop = binaryKeys[0];\nconst bytes = await this.helpers.getBinaryDataBuffer(0, prop);\nif (bytes.length < 100 || bytes.length > 15 * 1024 * 1024 || bytes.subarray(0, 5).toString() !== \"%PDF-\") throw new Error(\"Invalid PDF or size exceeds 15 MiB\");\nreturn [{json: {}, binary: {data: {...item.binary[prop], fileName: \"ACTES-document.pdf\", mimeType: \"application/pdf\"}}}];"
+      }
+    },
+    {
+      "id": "office-email",
+      "name": "إرسال إلى طابعة المكتب",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "fromEmail": "print@actes.tech",
+        "toEmail": "enm27148t0prc6@print.epsonconnect.com",
+        "subject": "ACTES document",
+        "emailFormat": "text",
+        "text": "",
+        "options": {
+          "attachments": "data",
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "smtp": {
+          "id": "rERuoRXLNeQFJNwO",
+          "name": "ACTES Office Printer Hostinger SMTP"
+        }
+      }
+    },
+    {
+      "id": "print-result",
+      "name": "تأكيد إرسال البريد فقط",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return [{json: {submitted: true, printed: false, message: 'تم إرسال الملف إلى بريد الطابعة؛ لم يتم تأكيد خروجه على الورق'}}];"
+      }
+    }
+  ],
+  "connections": {
+    "استقبال ملف الطباعة": {
+      "main": [
+        [
+          {
+            "node": "التحقق من PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "التحقق من PDF": {
+      "main": [
+        [
+          {
+            "node": "إرسال إلى طابعة المكتب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "إرسال إلى طابعة المكتب": {
+      "main": [
+        [
+          {
+            "node": "تأكيد إرسال البريد فقط",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  }
+}

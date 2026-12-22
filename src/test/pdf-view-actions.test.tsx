@@ -1,0 +1,100 @@
+import { afterEach, expect, it, vi } from "vitest";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { PdfView } from "@/components/PdfView";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+const fake = vi.hoisted(() => ({ download: vi.fn(), share: vi.fn().mockResolvedValue("shared"), send: vi.fn() }));
+vi.mock("@/lib/office-print.functions", () => ({ sendOfficePrint: fake.send }));
+vi.mock("@/lib/file-share", () => ({ downloadBlob: fake.download, shareBlob: fake.share }));
+vi.mock("@/lib/a4-pdf", () => ({ a4PdfBlob: async (blob: Blob) => blob }));
+vi.mock("@tanstack/react-start", async (original) => ({ ...await original<typeof import("@tanstack/react-start")>(), useServerFn: (fn: unknown) => fn }));
+vi.mock("pdfjs-dist", () => ({ GlobalWorkerOptions: {}, getDocument: () => ({ promise: Promise.resolve({ numPages: 2, getPage: async () => ({ getViewport: () => ({ width: 600, height: 800 }), render: () => ({ promise: Promise.resolve() }) }) }) }) }));
+vi.mock("pdfjs-dist/build/pdf.worker.min.mjs?url", () => ({ default: "/worker.js" }));
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); fake.download.mockClear(); fake.share.mockClear(); document.querySelectorAll('iframe').forEach((f) => f.remove()); });
+function mount(blob = new Blob(["pdf"], { type: "application/pdf" })) {
+  vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:a4-pdf");
+  vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+  Object.defineProperty(blob, "arrayBuffer", { value: async () => new Uint8Array([1, 2, 3]).buffer, configurable: true });
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({} as CanvasRenderingContext2D);
+  vi.spyOn(HTMLCanvasElement.prototype, "toDataURL").mockReturnValue("data:image/png;base64,AA==");
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, blob: async () => blob }));
+  return render(<QueryClientProvider client={new QueryClient()}><PdfView url="/quote.pdf" autoRotate={false} filename="عرض السعر.pdf" /></QueryClientProvider>);
+}
+it("downloads the real PDF bytes with the document filename", async () => {
+  const blob = new Blob(["pdf"], { type: "application/pdf" });
+  await act(async () => { mount(blob); });
+  await act(async () => { fireEvent.click(screen.getByRole("button", { name: "تحميل" })); });
+  await vi.waitFor(() => expect(fake.download).toHaveBeenCalledWith(blob, "عرض السعر.pdf"));
+});
+it("submits the PDF on one click without a choice dialog or duplicate pending request", async () => {
+  let finish!: (value: { message: string }) => void;
+  fake.send.mockReset().mockReturnValue(new Promise((resolve) => { finish = resolve; }));
+  await act(async () => { mount(); });
+  await vi.waitFor(() => expect(screen.getByRole("button", { name: "طباعة" })).toBeEnabled());
+  await act(async () => { fireEvent.click(screen.getByRole("button", { name: "طباعة" })); });
+  await vi.waitFor(() => expect(fake.send).toHaveBeenCalledOnce());
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "جارٍ الإرسال…" })).toBeDisabled();
+  fireEvent.click(screen.getByRole("button", { name: "جارٍ الإرسال…" }));
+  expect(fake.send).toHaveBeenCalledOnce();
+  const form = fake.send.mock.calls[0]![0].data as FormData;
+  expect((form.get("file") as File).name).toBe("عرض السعر.pdf");
+  await act(async () => { finish({ message: "تم إرسال الملف؛ خروج الورق لم يُؤكّد بعد" }); });
+  await vi.waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("خروج الورق لم يُؤكّد بعد"));
+});
+it("shows a print failure in the viewer without a choices dialog or false success", async () => {
+  fake.send.mockReset().mockRejectedValue(new Error("تعذر إرسال الملف إلى طابعة المكتب"));
+  await act(async () => { mount(); });
+  await vi.waitFor(() => expect(screen.getByRole("button", { name: "طباعة" })).toBeEnabled());
+  await act(async () => { fireEvent.click(screen.getByRole("button", { name: "طباعة" })); });
+  await vi.waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("تعذر إرسال الملف"));
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+});
+it("shares the PDF file itself using its Arabic filename", async () => {
+  await act(async () => { mount(); });
+  await act(async () => { fireEvent.click(screen.getByRole("button", { name: "مشاركة" })); });
+  expect(fake.share).toHaveBeenCalledWith(expect.any(Blob), "عرض السعر.pdf");
+});
+it("shrinks below the opening size to 40%, then enlarges again", async () => {
+  const view = await act(async () => mount());
+  const pages = view.container.querySelector('canvas')!.parentElement!;
+  expect(pages.style.width).toBe("100%");
+  fireEvent.click(screen.getByRole("button", { name: "تصغير" }));
+  expect(pages.style.width).toBe("50%");
+  expect(pages.style.marginInline).toBe("auto");
+  fireEvent.click(screen.getByRole("button", { name: "تصغير" }));
+  expect(pages.style.width).toBe("40%");
+  fireEvent.click(screen.getByRole("button", { name: "تصغير" }));
+  expect(pages.style.width).toBe("40%");
+  fireEvent.click(screen.getByRole("button", { name: "تكبير" }));
+  expect(pages.style.width).toBe("90%");
+});
+it("allows two-finger pinch to reduce below the opening size", async () => {
+  const view = await act(async () => mount());
+  const pages = view.container.querySelector('canvas')!.parentElement!;
+  const scroller = pages.parentElement!;
+  fireEvent.touchStart(scroller, { touches: [{ clientX: 100, clientY: 200 }, { clientX: 300, clientY: 200 }] });
+  fireEvent.touchMove(scroller, { touches: [{ clientX: 150, clientY: 200 }, { clientX: 250, clientY: 200 }] });
+  expect(pages.style.width).toBe("50%");
+  fireEvent.touchMove(scroller, { touches: [{ clientX: 180, clientY: 200 }, { clientX: 220, clientY: 200 }] });
+  expect(pages.style.width).toBe("40%");
+  fireEvent.touchEnd(scroller, { touches: [] });
+});
+it("returns from fullscreen without losing the document or its zoom", async () => {
+  const view = await act(async () => mount());
+  const page = view.container.querySelector('canvas')!;
+  const pages = page.parentElement!;
+  fireEvent.click(screen.getByRole("button", { name: "تصغير" }));
+  fireEvent.click(screen.getByRole("button", { name: /^ملء الشاشة$/ }));
+  expect(screen.getByRole("button", { name: "العودة من ملء الشاشة" })).toHaveAttribute("aria-pressed", "true");
+  expect(pages.parentElement!.style.position).toBe("fixed");
+  fireEvent.click(screen.getByRole("button", { name: "العودة من ملء الشاشة" }));
+  expect(pages.parentElement!.style.position).toBe("");
+  expect(pages.style.width).toBe("50%");
+  expect(pages.contains(page)).toBe(true);
+  fireEvent.click(screen.getByRole("button", { name: /^ملء الشاشة$/ }));
+  fireEvent.keyDown(document, { key: "Escape" });
+  expect(screen.getByRole("button", { name: /^ملء الشاشة$/ })).toHaveAttribute("aria-pressed", "false");
+  fireEvent.click(screen.getByRole("button", { name: /^ملء الشاشة$/ }));
+  fireEvent.click(screen.getByRole("button", { name: "إغلاق ملء الشاشة" }));
+  expect(screen.getByRole("button", { name: /^ملء الشاشة$/ })).toBeInTheDocument();
+});

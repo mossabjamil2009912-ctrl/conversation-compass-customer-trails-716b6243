@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.lovable.conversation_compass_customer_trails.twa",
+      "sha256_cert_fingerprints": [
+        "69:31:0C:81:E5:70:F9:2C:02:79:42:E8:7E:0B:0C:2A:F7:C7:3E:BF:65:DA:CB:D7:74:F2:4E:97:7D:6C:65:C7",
+        "EB:92:AF:E8:5A:C7:4C:08:81:4A:E6:E6:61:F7:20:4A:48:95:7D:79:0D:3E:0F:F9:9F:CB:5B:D5:F8:5A:1C:5B",
+        "BA:AC:F2:D5:47:64:5C:91:E8:96:A7:4A:20:41:3F:59:50:48:CA:78:1C:29:D6:16:DD:1A:48:35:2D:6E:FC:E6"
+      ]
+    }
+  }
+]

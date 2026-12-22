@@ -1,0 +1,1 @@
+CREATE TABLE public.actes_record_import_staging (table_name text NOT NULL, row_index integer NOT NULL, payload jsonb NOT NULL, PRIMARY KEY(table_name,row_index)); GRANT ALL ON public.actes_record_import_staging TO service_role; ALTER TABLE public.actes_record_import_staging ENABLE ROW LEVEL SECURITY;

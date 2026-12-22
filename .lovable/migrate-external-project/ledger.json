@@ -1,0 +1,102 @@
+{
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "ACTES TanStack application",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Import and verify; obtain missing data or secure settings"
+    },
+    {
+      "capability": "schema",
+      "source": "Supabase schema",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Import and verify; obtain missing data or secure settings"
+    },
+    {
+      "capability": "records",
+      "source": "Two catalog backups; other exports missing",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Import and verify; obtain missing data or secure settings"
+    },
+    {
+      "capability": "auth identities",
+      "source": "User exports missing; custom sessions detected",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Import and verify; obtain missing data or secure settings"
+    },
+    {
+      "capability": "authorization",
+      "source": "Signed sessions, passwords and ownership checks",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Import and verify; obtain missing data or secure settings"
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "Bundled media",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Import and verify; obtain missing data or secure settings"
+    },
+    {
+      "capability": "external providers",
+      "source": "Gemini, n8n, QuickConnect, Firebase, Solis, Huawei, GitHub",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Import and verify; obtain missing data or secure settings"
+    },
+    {
+      "capability": "public endpoints",
+      "source": "Bot, CRM and telemetry HTTP endpoints",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Import and verify; obtain missing data or secure settings"
+    },
+    {
+      "capability": "callbacks",
+      "source": "Auth and provider callbacks",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Import and verify; obtain missing data or secure settings"
+    },
+    {
+      "capability": "webhooks",
+      "source": "Bot ingestion",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Import and verify; obtain missing data or secure settings"
+    },
+    {
+      "capability": "schedules",
+      "source": "Backup, catalog and telemetry jobs",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Import and verify; obtain missing data or secure settings"
+    },
+    {
+      "capability": "secrets",
+      "source": "Provider keys and session secrets not supplied",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Import and verify; obtain missing data or secure settings"
+    },
+    {
+      "capability": "cutover",
+      "source": "App URL and external caller targets",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Import and verify; obtain missing data or secure settings"
+    },
+    {
+      "capability": "verification",
+      "source": "Routes, build, tests, data and sign-in",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Import and verify; obtain missing data or secure settings"
+    }
+  ]
+}

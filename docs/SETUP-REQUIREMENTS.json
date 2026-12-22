@@ -1,0 +1,87 @@
+{
+  "version": 4,
+  "secret_values_included": false,
+  "automatic_cards_guaranteed": false,
+  "user_supplied_secrets": [
+    "DASHBOARD_PASSWORD",
+    "NOC_EDIT_PASSWORD",
+    "BOT_INGEST_SECRET",
+    "SOLIS_KEY_ID",
+    "SOLIS_KEY_SECRET",
+    "DEYE_APP_ID",
+    "DEYE_APP_SECRET",
+    "DEYE_EMAIL",
+    "DEYE_PASSWORD",
+    "DEYE_EMAIL_2",
+    "DEYE_PASSWORD_2",
+    "HUAWEI_USERNAME",
+    "HUAWEI_PASSWORD",
+    "QUICKCONNECT_API_KEY",
+    "GOOGLE_API_KEY"
+  ],
+  "generate_internal_secrets": [
+    "QUOTE_SESSION_SECRET",
+    "NOC_EDIT_SESSION_SECRET",
+    "ACTES_CLOUD_SESSION_SECRET"
+  ],
+  "optional_secrets": [
+    "ENGINEER_ADDER_CODE",
+    "FLOW_PIN",
+    "FIREBASE_MESSAGING_API_KEY",
+    "GITHUB_API_KEY",
+    "DEYE_APP_ID_2",
+    "DEYE_APP_SECRET_2",
+    "GITHUB_BACKUP_REPO"
+  ],
+  "connectors": [
+    "github",
+    "n8n",
+    "whatsapp"
+  ],
+  "managed_by_destination": [
+    "LOVABLE_API_KEY",
+    "LOVABLE_CRON_SECRET",
+    "Lovable Cloud client configuration"
+  ],
+  "n8n_settings": [
+    "ACTES_CUSTOMER_FLOW_ID (only after Meta publication)",
+    "Encrypted Header Auth x-bot-secret matching BOT_INGEST_SECRET",
+    "Destination application URL"
+  ],
+  "restore_notes": [
+    "Current source includes historical catalog test fixtures only, not a current customer/account/private-storage backup.",
+    "Historical migration records and CSV snapshots must be reviewed against the destination before application.",
+    "data/backup contains historical test fixtures, not current pricing seed data.",
+    "The transfer command collects real application-media bytes into local public paths in the archive; pointer files alone are insufficient. Remote catalogue files remain at the approved source.",
+    "Complete current database/accounts require the official Cloud export; storage and provider settings remain separate.",
+    "External service credentials and connections do not transfer in Git sync.",
+    "Source packages include the ordered Drizzle migration journal; never apply both copies of the same schema history.",
+    "Assistant text/transcription use the owner Google key; reply speech uses device-local Arabic voices."
+  ],
+  "setup_order": [
+    "source_and_local_media",
+    "destination_cloud_schema",
+    "reviewed_insert_only_data_restore",
+    "generate_internal_session_secrets_securely",
+    "secure_admin_password_setup",
+    "core_ui_quote_pdf_verification",
+    "external_provider_secret_cards_last",
+    "publish_then_verify_bot_cutover"
+  ],
+  "external_cards_timing": "Requested by the importing assistant after core verification; not automatically guaranteed by code.",
+  "security_rules": [
+    "Never commit secret values or default passwords.",
+    "Never generate session secrets at runtime or store them in app_settings.",
+    "Missing provider credentials disable that integration, not the stored records.",
+    "Never replace a protected endpoint with an unauthenticated setup endpoint."
+  ],
+  "connector_injected_secrets": [
+    "N8N_API_KEY"
+  ],
+  "destination_settings": [
+    "PUBLIC_APP_URL",
+    "ACTES_APP_URL (n8n environment)",
+    "GITHUB_BACKUP_REPO (approved private repository)"
+  ],
+  "transfer_guide": "docs/PROJECT-TRANSFER.md"
+}

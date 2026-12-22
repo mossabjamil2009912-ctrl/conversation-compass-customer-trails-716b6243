@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797960304048,
+      "tag": "0000_import_actes_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797960312841,
+      "tag": "0001_import_actes_identity_mapping",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797960322365,
+      "tag": "0002_import_actes_record_staging",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797960331480,
+      "tag": "0003_import_actes_support_context",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797960343492,
+      "tag": "0004_import_actes_verifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797960353941,
+      "tag": "0005_import_actes_sms_limits",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797960363535,
+      "tag": "0006_import_actes_phone_accounts",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "package_scope": "source, actual bundled-media bytes, tests, ordered schema history, schema reference and setup instructions; not a current private-data backup",
+  "media_collection": "Read existing public files or collect pointer and active source-reference bytes from a loopback preview only; fail on missing media; include bytes at original local paths in ZIP.",
+  "catalog": {"mode": "external", "owner_reconfirmed": true, "replace_with_local_index": false},
+  "private_storage_buckets": [
+    {"name": "catalogs", "public": false, "file_size_limit": null, "allowed_mime_types": null},
+    {"name": "crm-attachments", "public": false, "file_size_limit": null, "allowed_mime_types": null},
+    {"name": "customer-documents", "public": false, "file_size_limit": null, "allowed_mime_types": null},
+    {"name": "study-files", "public": false, "file_size_limit": null, "allowed_mime_types": null}
+  ],
+  "storage_setup": "Create missing buckets through the destination storage API, keep them private, then restore the original storage.objects policies from ordered schema history; never seed storage.buckets in SQL.",
+  "reference_seed": {"allowed_tables": ["catalog_items", "acts_options", "bot_texts", "bot_steps"], "source": "owner-reviewed current reference rows only", "existing_rows": "preserve via insert-only merge", "test_fixture_prices_are_not_seed": true},
+  "destination_settings": ["PUBLIC_APP_URL", "GITHUB_BACKUP_REPO (owner-approved private repository only)", "ACTES_APP_URL in the external n8n environment"],
+  "provider_notes": [
+    "External catalog, monitoring vendors, messaging and office-print webhook remain approved external services, not dependencies on the previous application.",
+    "Google assistant calls use GOOGLE_API_KEY on the server; reply speech stays device-local with no remote speech fallback.",
+    "Legacy document URLs embedded in the archived n8n workflow require verification against the approved external catalog before workflow activation.",
+    "No new backup destination is contacted by source preparation. GitHub backups remain disabled until an explicit repository is configured and its private access is verified."
+  ],
+  "cutover_blockers": ["official current database export", "account identities and memberships", "private storage bytes", "destination Cloud provisioning", "recreated schedules", "external callbacks and workflow activation", "destination browser acceptance tests"]
+}
