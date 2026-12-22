@@ -14,6 +14,25 @@ export type Database = {
   }
   public: {
     Tables: {
+      actes_december_import: {
+        Row: {
+          payload: NonNullable<Json>
+          row_index: number
+          table_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          payload: NonNullable<Json>
+          row_index: number
+          table_name: string
+        }
+        Update: {
+          payload?: NonNullable<Json>
+          row_index?: number
+          table_name?: string
+        }
+        Relationships: []
+      }
       actes_record_import_staging: {
         Row: {
           payload: NonNullable<Json>

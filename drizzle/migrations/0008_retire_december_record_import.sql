@@ -1,0 +1,1 @@
+COMMENT ON TABLE public.actes_december_import IS 'DEPRECATED: December 2026 upload imported and verified; staging emptied. No app access.';

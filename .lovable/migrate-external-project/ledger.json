@@ -18,19 +18,19 @@
     },
     {
       "capability": "records",
-      "source": "Two catalog backups; other exports missing",
+      "source": "December 22 uploaded CSV archive: 32 files, 31 unique table exports",
       "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Upload current application-table CSV/JSON exports, including catalog categories.",
-      "details": "No current records supplied. Historical fixtures: 181 catalog items and 64 catalog metadata rows retained in private staging, not used as live pricing."
+      "status": "partially_verified",
+      "next_action": "Supply remaining application tables if needed; review assistant/session and delivery history separately without replaying old jobs.",
+      "details": "Restored selected records across 21 tables with original IDs and insert-only conflict handling. Verified 81 customers, 2322 messages, 169 quotes including totals/items/relationships, 181 catalog prices, 46 exported station IDs, 4617 readings, 5 team records and 4 engineers. Duplicate quotes export deduplicated. Existing station/daily rows preserved. Omitted old verification codes, bearer links, poll locks, delivery queues, assistant sessions, source frontend_url and historical staging. Private staging emptied after verification."
     },
     {
       "capability": "auth identities",
-      "source": "User exports missing; custom sessions detected",
+      "source": "Five user_team records supplied without emails; account exports missing",
       "outcome": "migrate",
       "status": "pending",
       "next_action": "Provide users with original IDs and emails, team memberships, and station-owner mappings; verify email/password setup and private-data access after import.",
-      "details": "Cloud email/password enabled; verified team identity mapping and first-visit signup retained. Custom station phone-account flows preserved but not converted/verified for imported users."
+      "details": "Five team profiles restored with original IDs and phones; no verified email mapping inferred from phones. Cloud email/password flow remains pending original account emails, memberships and station-owner mappings."
     },
     {
       "capability": "authorization",
@@ -46,7 +46,7 @@
       "outcome": "preserve",
       "status": "pending",
       "next_action": "Upload existing private storage files and metadata; verify original document links.",
-      "details": "Bundled original media preserved at source-controlled public paths; four private Cloud buckets provisioned with original service-only policies."
+      "details": "Uploaded December archive contains table CSVs only, not private file bytes. Original media and four private buckets remain preserved; stored file paths do not restore files."
     },
     {
       "capability": "external providers",
@@ -110,8 +110,8 @@
       "outcome": "preserve",
       "status": "partially_verified",
       "next_action": "Finish existing-user, storage, vendor, schedule and published checks after exports and cutover configuration.",
-      "details": "Latest build OK; all 1353 tests passed; browser authenticated customer create/read/note update verified; temporary customer deleted. Google Gemini generation verified."
+      "details": "December upload: restored customer visible through authenticated sales; synthetic customer create/read/note update verified then removed. Counts, quote totals/items, message/customer links and prices checked in Cloud; zero orphan messages. Authenticated existing-user, file-byte, vendor and production checks still pending."
     }
   ],
-  "completion": "Core code imported and checked; migration incomplete pending data, users, private storage and production cutover."
+  "completion": "Core code and selected uploaded application records restored and checked; migration incomplete pending user email mapping, private storage, deferred history and production cutover."
 }

@@ -50,6 +50,20 @@
       "when": 1797960363535,
       "tag": "0006_import_actes_phone_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797960948623,
+      "tag": "0007_actes_december_record_import",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797961058175,
+      "tag": "0008_retire_december_record_import",
+      "breakpoints": true
     }
   ]
 }
