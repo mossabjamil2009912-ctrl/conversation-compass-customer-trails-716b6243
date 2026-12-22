@@ -4,99 +4,114 @@
       "capability": "code",
       "source": "ACTES TanStack application",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Import and verify; obtain missing data or secure settings"
+      "status": "verified",
+      "next_action": "",
+      "details": "Imported all source screens and 51 route files; browser checks passed for home, sales, customer, user, engineers, cloud and NOC; 199 test files / 1353 tests passed."
     },
     {
       "capability": "schema",
       "source": "Supabase schema",
       "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Import and verify; obtain missing data or secure settings"
+      "status": "verified",
+      "next_action": "",
+      "details": "All seven original migrations applied with grants, RLS and private storage policies."
     },
     {
       "capability": "records",
       "source": "Two catalog backups; other exports missing",
       "outcome": "migrate",
       "status": "pending",
-      "next_action": "Import and verify; obtain missing data or secure settings"
+      "next_action": "Upload current application-table CSV/JSON exports, including catalog categories.",
+      "details": "No current records supplied. Historical fixtures: 181 catalog items and 64 catalog metadata rows retained in private staging, not used as live pricing."
     },
     {
       "capability": "auth identities",
       "source": "User exports missing; custom sessions detected",
       "outcome": "migrate",
       "status": "pending",
-      "next_action": "Import and verify; obtain missing data or secure settings"
+      "next_action": "Provide users with original IDs and emails, team memberships, and station-owner mappings; verify email/password setup and private-data access after import.",
+      "details": "Cloud email/password enabled; verified team identity mapping and first-visit signup retained. Custom station phone-account flows preserved but not converted/verified for imported users."
     },
     {
       "capability": "authorization",
       "source": "Signed sessions, passwords and ownership checks",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Import and verify; obtain missing data or secure settings"
+      "status": "partially_verified",
+      "next_action": "Verify imported-user access and cross-user denial after user exports.",
+      "details": "Admin sign-in, verified-identity guards and source ownership checks preserved; unauthorized bot writes return 401."
     },
     {
       "capability": "uploaded file bytes",
       "source": "Bundled media",
       "outcome": "preserve",
       "status": "pending",
-      "next_action": "Import and verify; obtain missing data or secure settings"
+      "next_action": "Upload existing private storage files and metadata; verify original document links.",
+      "details": "Bundled original media preserved at source-controlled public paths; four private Cloud buckets provisioned with original service-only policies."
     },
     {
       "capability": "external providers",
       "source": "Gemini, n8n, QuickConnect, Firebase, Solis, Huawei, GitHub",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Import and verify; obtain missing data or secure settings"
+      "status": "partially_verified",
+      "next_action": "Verify SMS and telemetry against imported stations; confirm Firebase connection, optional extra Deye accounts and approved private GitHub backup destination.",
+      "details": "Google Gemini text generation verified. n8n and GitHub linked. QuickConnect, Solis, Deye and Huawei credentials saved; source compatible calls preserved. External catalog source preserved; live listing/documents not fully verified."
     },
     {
       "capability": "public endpoints",
       "source": "Bot, CRM and telemetry HTTP endpoints",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Import and verify; obtain missing data or secure settings"
+      "status": "partially_verified",
+      "next_action": "Verify provider callbacks with real external callers after publish.",
+      "details": "All source endpoints retained; authenticated bot ingestion creates customer/message records; unsigned requests rejected."
     },
     {
       "capability": "callbacks",
       "source": "Auth and provider callbacks",
       "outcome": "preserve",
       "status": "pending",
-      "next_action": "Import and verify; obtain missing data or secure settings"
+      "next_action": "Verify email link return and original-record access after user import.",
+      "details": "Provider callbacks retained. Cloud email verification/new-password UI retained."
     },
     {
       "capability": "webhooks",
       "source": "Bot ingestion",
       "outcome": "preserve",
       "status": "pending",
-      "next_action": "Import and verify; obtain missing data or secure settings"
+      "next_action": "Update n8n ACTES_APP_URL and encrypted x-bot-secret; review old workflow links and test external delivery after publish.",
+      "details": "n8n workflows and all bot/CRM endpoints retained; n8n linked. No archived workflow activated."
     },
     {
       "capability": "schedules",
       "source": "Backup, catalog and telemetry jobs",
       "outcome": "preserve",
       "status": "pending",
-      "next_action": "Import and verify; obtain missing data or secure settings"
+      "next_action": "Confirm source timing and recreate schedules after data and provider verification.",
+      "details": "Catalog, telemetry, station reports, study SMS and GitHub job endpoints retained; no foreign schedules automatically started."
     },
     {
       "capability": "secrets",
       "source": "Provider keys and session secrets not supplied",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Import and verify; obtain missing data or secure settings"
+      "status": "partially_verified",
+      "next_action": "Verify remaining vendor credentials and optional Firebase/extra Deye account settings.",
+      "details": "Internal session secrets generated securely; admin/bot settings and main vendor keys saved; Gemini verified."
     },
     {
       "capability": "cutover",
       "source": "App URL and external caller targets",
       "outcome": "preserve",
       "status": "pending",
-      "next_action": "Import and verify; obtain missing data or secure settings"
+      "next_action": "Publish, configure external webhook and job targets, approve private backup repository, then verify callers.",
+      "details": "PUBLIC_APP_URL set to current primary URL; original app remains untouched."
     },
     {
       "capability": "verification",
       "source": "Routes, build, tests, data and sign-in",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Import and verify; obtain missing data or secure settings"
+      "status": "partially_verified",
+      "next_action": "Finish existing-user, storage, vendor, schedule and published checks after exports and cutover configuration.",
+      "details": "Latest build OK; all 1353 tests passed; browser authenticated customer create/read/note update verified; temporary customer deleted. Google Gemini generation verified."
     }
-  ]
+  ],
+  "completion": "Core code imported and checked; migration incomplete pending data, users, private storage and production cutover."
 }
