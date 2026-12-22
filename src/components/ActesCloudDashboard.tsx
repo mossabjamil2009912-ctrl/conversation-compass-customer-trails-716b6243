@@ -35,7 +35,7 @@ import { stationBrand } from "@/lib/telemetry/types";
 import { Button } from "@/components/ui/button";
 import { AssistantBubble } from "@/components/AssistantBubble";
 import { SupportChatWindow } from "@/components/SupportChatWindow";
-import icon from "@/assets/actes-cloud-black-wordmark.png.asset.json";
+import icon from "@/assets/actes-flow-wordmark.png.asset.json";
 
 export const cloudHomeOptions = () =>
   queryOptions({
@@ -82,26 +82,8 @@ export function ActesCloudDashboard() {
   return (
     <main dir={direction} className="cloud-dashboard min-h-dvh bg-background text-foreground">
       <header className="cloud-dashboard-header">
-        <img src={icon.url} alt="ACTES Cloud" width={120} height={49} fetchPriority="high" />
-        <div>
-          <h1 className="sr-only" dir="ltr">
-            ACTES Cloud
-          </h1>
-          <p>
-            {part === "stations"
-              ? tr("محطاتك")
-              : current?.customer_name || tr("بوابتك الخاصة للطاقة")}
-          </p>
-        </div>
+        <img src={icon.url} alt="ACTES Cloud" width={78} height={23} fetchPriority="high" />
         <CloudLanguageSwitch />
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label={tr("الدعم الفني")}
-          onClick={() => void navigate({ search: (prev) => ({ ...prev, section: "support" }) })}
-        >
-          <Headphones className="size-5" />
-        </Button>
       </header>
       {part !== "stations" && (
         <div className="cloud-context-actions">

@@ -3182,15 +3182,22 @@ body:has(.noc-tv) {
  .cloud-auth::after { background:linear-gradient(180deg,oklch(.985 .003 255 / .12),oklch(.985 .003 255 / .72)); }
 }
 
-/* Half-height ACTES Cloud top bar. */
+/* Bare ACTES logo and language control, without a top-bar surface. */
 .cloud-dashboard .cloud-dashboard-header {
   padding: 4px 18px;
   gap: 8px;
+  justify-content: space-between;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 .cloud-dashboard .cloud-dashboard-header img { width: 78px; height: 32px; }
 .cloud-dashboard .cloud-dashboard-header > button,
 .cloud-dashboard .cloud-dashboard-header .cloud-language-switch {
   width: 28px; height: 28px; min-width: 28px; padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 .cloud-dashboard .cloud-dashboard-header > button svg,
 .cloud-dashboard .cloud-dashboard-header .cloud-language-switch svg { width: 14px; height: 14px; }
