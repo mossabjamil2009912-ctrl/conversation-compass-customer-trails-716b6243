@@ -1,4 +1,5 @@
 # ACTES migration
+- [x] Repair missing station flow images; verify both display modes on desktop and phone with simulated readings.
 - [x] Inspect archive and preserve application screens and public endpoints.
 - [x] Apply original schema and preserve historical catalog fixtures in private staging (not current pricing).
 - [x] Verify main routes, all 1353 source tests and customer create/read/note update; remove temporary records.

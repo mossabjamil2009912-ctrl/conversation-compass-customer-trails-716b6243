@@ -2,7 +2,7 @@ import { afterEach, expect, it } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import { CloudLanguageProvider } from "@/components/CloudLanguage";
 import { CloudCircularFlow } from "@/components/monitoring/station/CloudCircularFlow";
-import actesMark from "@/assets/actes-wordmark-only.png.asset.json";
+import actesMark from "@/assets/migrated/actes-logo-clean.png.asset.json";
 import type { StationOverview } from "@/lib/telemetry/solis.server";
 afterEach(cleanup);
 const overview = {
@@ -35,7 +35,7 @@ it("reverses battery flow for positive charging", () => {
   expect(container.querySelector('[data-flow="battery"]')).toHaveAttribute("data-direction", "1");
   expect(container.querySelector("svg")).toHaveClass("is-paused");
 });
-it("shows the ACTES wordmark logo in the inverter circle, without the Arabic tagline", () => {
+it("shows the local ACTES logo in the inverter circle", () => {
   const { container } = render(
     <CloudLanguageProvider>
       <CloudCircularFlow o={overview} paused={false} />

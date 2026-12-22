@@ -3,7 +3,7 @@ import type { StationOverview } from "@/lib/telemetry/solis.server";
 import { useCloudLanguage } from "@/components/CloudLanguage";
 import { stationText } from "./station-units";
 import { flowDirection } from "./station-utils";
-import actesMark from "@/assets/actes-wordmark-only.png.asset.json";
+import actesMark from "@/assets/migrated/actes-logo-clean.png.asset.json";
 /** Same six-node arrangement as the supplied reference; unknown grid-load stays unknown. */
 export function CloudCircularFlow({ o, paused }: { o: StationOverview; paused: boolean }) {
   const { tr, language } = useCloudLanguage();
@@ -136,7 +136,7 @@ export function CloudCircularFlow({ o, paused }: { o: StationOverview; paused: b
       <foreignObject x="200" y="178" width="100" height="94">
         <div className="cloud-circle-reading cloud-circle-inverter">
           <Zap size={36} strokeWidth={1.4} />
-          <img src={actesMark.url} alt="ACTES" className="cloud-circle-inverter-mark" />
+          <img src={actesMark.url} alt="ACTES" width={78} height={35} className="cloud-circle-inverter-mark" />
         </div>
       </foreignObject>
     </svg>

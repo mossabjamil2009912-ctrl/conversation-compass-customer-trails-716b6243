@@ -1,11 +1,10 @@
 import type { StationOverview } from "@/lib/telemetry/solis.server";
 import { useCloudLanguage } from "@/components/CloudLanguage";
-import villa from "@/assets/cloud-energy-villa.webp.asset.json";
-import actesMark from "@/assets/actes-wordmark-only.png.asset.json";
+import actesMark from "@/assets/migrated/actes-logo-clean.png.asset.json";
 import { stationValue, stationText } from "./station-units";
 import { flowDirection } from "./station-utils";
 
-/** Original villa artwork with measured, directional overlays; never inferred energy values. */
+/** Self-contained isometric artwork with measured overlays; never inferred energy values. */
 export function CloudHouseFlow({ o, paused }: { o: StationOverview; paused: boolean }) {
   const { tr, direction } = useCloudLanguage();
   const labels = [
@@ -28,7 +27,31 @@ export function CloudHouseFlow({ o, paused }: { o: StationOverview; paused: bool
       <g className="cloud-house-leaders" aria-hidden="true">
         {labels.map((n) => <path key={n.key} d={n.leader} />)}
       </g>
-      <image href={villa.url} x="0" y="65" width="600" height="450" />
+      <g aria-hidden="true" strokeLinejoin="round">
+        {/* Vector artwork stays sharp at every screen size and needs no external background. */}
+        <path d="M65 345 290 222 541 350 313 474Z" fill="var(--flow-battery)" opacity=".12" />
+        <path d="M65 345V357L313 487V474Z" fill="var(--muted)" />
+        <path d="M313 474 541 350V362L313 487Z" fill="var(--border)" />
+        <path d="M165 247 289 179 415 248V332L291 401 165 332Z" fill="var(--card)" stroke="var(--border)" strokeWidth="2" />
+        <path d="M291 314 415 248V332L291 401Z" fill="var(--muted)" />
+        <path d="M145 242 277 133 437 240 291 321Z" fill="var(--cloud-navy)" />
+        <path d="M145 242 291 321V332L145 253Z" fill="var(--muted-foreground)" />
+        <path d="M291 321 437 240V251L291 332Z" fill="var(--cloud-navy)" opacity=".75" />
+        <path d="M191 223 271 158 345 207 264 273Z" fill="var(--flow-solar)" stroke="var(--card)" strokeWidth="2" />
+        <g fill="none" stroke="var(--card)" strokeWidth="1" opacity=".65">
+          <path d="M211 207 285 257M231 190 305 240M251 174 325 224M216 240 296 175M240 256 320 191" />
+        </g>
+        <path d="M184 275 219 294V332L184 313ZM236 304 267 321V359L236 342Z" fill="var(--flow-load)" opacity=".35" stroke="var(--cloud-navy)" />
+        <path d="M339 309 371 292V348L339 365Z" fill="var(--cloud-navy)" opacity=".7" />
+        <path d="M299 346 327 331V378L299 393Z" fill="var(--card)" stroke="var(--cloud-navy)" strokeWidth="2" />
+        <path d="M240 373 264 360 283 370V404L260 417 240 406Z" fill="var(--card)" stroke="var(--border)" strokeWidth="2" />
+        <path d="M260 382 283 370V404L260 417Z" fill="var(--flow-battery)" opacity=".35" />
+        <path d="M121 386 150 371 181 388V413L152 430 121 411Z" fill="var(--muted)" stroke="var(--border)" strokeWidth="2" />
+        <path d="M129 389 151 401V417M139 394 161 406" fill="none" stroke="var(--muted-foreground)" strokeWidth="2" />
+        <g fill="none" stroke="var(--muted-foreground)" strokeWidth="3">
+          <path d="M361 399V339M342 348 381 327M346 358 377 341" />
+        </g>
+      </g>
       <image href={actesMark.url} x="302" y="350" width="23" height="7" />
       <g aria-hidden="true">
         {paths.map((line) => {
