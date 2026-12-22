@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## ACTES architecture
+- Preserve the imported TanStack routes and Arabic ACTES presentation; external services stay compatible during migration.
+- Apply source schema references through Lovable migrations, never copy a foreign migration journal.
+- Link imported team records only through verified Cloud email and server-controlled identity mapping; source account exports remain pending.
+- Keep archive packaging helpers offline under scripts; never expose them through application endpoints.
