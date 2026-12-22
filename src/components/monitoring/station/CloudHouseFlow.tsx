@@ -1,6 +1,6 @@
 import type { StationOverview } from "@/lib/telemetry/solis.server";
 import { useCloudLanguage } from "@/components/CloudLanguage";
-import actesMark from "@/assets/migrated/actes-logo-clean.png.asset.json";
+import actesMark from "@/assets/actes-flow-wordmark.png.asset.json";
 import { stationValue, stationText } from "./station-units";
 import { flowDirection } from "./station-utils";
 

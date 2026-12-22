@@ -1,4 +1,6 @@
 # ACTES migration
+- [x] Show ACTES-only branding without the Arabic subtitle in both energy-flow displays.
+- [ ] Match the 3D energy-flow artwork to SolisCloud — waiting for the owner's exact SolisCloud screenshot; preserve the display switch meanwhile.
 - [x] Repair missing station flow images; verify both display modes on desktop and phone with simulated readings.
 - [x] Inspect archive and preserve application screens and public endpoints.
 - [x] Apply original schema and preserve historical catalog fixtures in private staging (not current pricing).

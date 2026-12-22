@@ -2,7 +2,7 @@ import { afterEach, expect, it } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import { CloudLanguageProvider } from "@/components/CloudLanguage";
 import { CloudCircularFlow } from "@/components/monitoring/station/CloudCircularFlow";
-import actesMark from "@/assets/migrated/actes-logo-clean.png.asset.json";
+import actesMark from "@/assets/actes-flow-wordmark.png.asset.json";
 import type { StationOverview } from "@/lib/telemetry/solis.server";
 afterEach(cleanup);
 const overview = {
